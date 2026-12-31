@@ -155,7 +155,11 @@
 <script>
 (() => {
   'use strict';
-  const PAYLOAD = "./content-5be8eb17f2d3.bin";
+  const PAYLOAD_URLS = [
+    "https://cdn.jsdelivr.net/gh/jj-Patient/taotao-film@main/content-4686fc8b47d3.bin",
+    "https://gcore.jsdelivr.net/gh/jj-Patient/taotao-film@main/content-4686fc8b47d3.bin",
+    "./content-4686fc8b47d3.bin"
+  ];
   const ITERATIONS = 310000;
   const form = document.getElementById('unlockForm');
   const input = document.getElementById('passInput');
@@ -165,6 +169,39 @@
   const field = document.getElementById('field');
   const card = document.getElementById('card');
   let busy = false;
+  let payloadPromise = null;
+
+  async function fetchFirst(urls) {
+    let lastError = null;
+    for (let i = 0; i < urls.length; i += 1) {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(
+        () => controller.abort(),
+        i === urls.length - 1 ? 120000 : 30000
+      );
+      try {
+        const response = await fetch(urls[i], { cache: 'no-store', signal: controller.signal });
+        if (!response.ok) throw new Error('HTTP_' + response.status);
+        const buffer = await response.arrayBuffer();
+        window.clearTimeout(timeout);
+        return buffer;
+      } catch (error) {
+        window.clearTimeout(timeout);
+        lastError = error;
+      }
+    }
+    throw lastError || new Error('FETCH_FAILED');
+  }
+
+  function loadPayload() {
+    if (!payloadPromise) {
+      payloadPromise = fetchFirst(PAYLOAD_URLS).catch((error) => {
+        payloadPromise = null;
+        throw error;
+      });
+    }
+    return payloadPromise;
+  }
 
   function normalize(value) {
     return String(value || '')
@@ -196,6 +233,11 @@
     if (feedback.textContent) setFeedback('', false);
   });
 
+  // 开始输入时就把加密文件预取回来，密码输完基本也下载好了。
+  input.addEventListener('focus', () => {
+    loadPayload().catch(() => {});
+  });
+
   async function unlock() {
     if (busy) return;
     const pass = normalize(input.value);
@@ -218,9 +260,7 @@
     setFeedback('正在解密放映厅…', true);
 
     try {
-      const response = await fetch(PAYLOAD, { cache: 'no-store' });
-      if (!response.ok) throw new Error('HTTP_' + response.status);
-      const buffer = await response.arrayBuffer();
+      const buffer = await loadPayload();
       const bytes = new Uint8Array(buffer);
       if (bytes.length < 33) throw new Error('BAD_PAYLOAD');
 
