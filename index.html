@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a0d">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZDBiMTAiLz4KICA8cmVjdCB4PSIxMCIgeT0iMTUiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzOCIgcng9IjYiIGZpbGw9IiNkOGFkNjciLz4KICA8cmVjdCB4PSIxNSIgeT0iMjAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyMSIgcng9IjIiIGZpbGw9IiM2ZjE1MjUiLz4KICA8cGF0aCBkPSJNMzIgMzljLTUtNC05LTctOS0xMWE0LjUgNC41IDAgMCAxIDktMSA0LjUgNC41IDAgMCAxIDkgMWMwIDQtNCA3LTkgMTF6IiBmaWxsPSIjZmZmMWNmIi8+CiAgPHJlY3QgeD0iMTUiIHk9IjQ0IiB3aWR0aD0iMzQiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iIzZmMTUyNSIvPgo8L3N2Zz4K" type="image/svg+xml">
+<title>桃桃专属放映厅</title>
+<style>
+  :root {
+    --bg: #0b0a0d;
+    --cream: #fff6e8;
+    --gold: #dfb56d;
+    --gold-strong: #f5cf8b;
+    --red: #9b1f30;
+    --paper-ink: #2d1a15;
+    --serif: "Songti SC", "STSong", "STZhongsong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+    --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+    --cute: "YouYuan", "Yuanti SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --latin: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: #08070a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    min-height: 100vh; min-height: 100svh; margin: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px 16px; overflow-x: hidden;
+    color: var(--cream); font-family: var(--sans);
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 18%, rgba(255, 211, 148, 0.15) 0%, rgba(255, 211, 148, 0.04) 36%, transparent 68%),
+      radial-gradient(ellipse 65% 55% at 92% 100%, rgba(27, 35, 60, 0.55) 0%, transparent 62%),
+      radial-gradient(ellipse 70% 55% at 4% 92%, rgba(84, 22, 32, 0.5) 0%, transparent 64%),
+      #0b0a0d;
+    -webkit-font-smoothing: antialiased;
+  }
+  .curtain {
+    position: fixed; top: 0; bottom: 0; width: clamp(38px, 14vw, 200px);
+    pointer-events: none; opacity: 0.85;
+    background: repeating-linear-gradient(90deg, #2a050c 0px, #4f0b17 16px, #751222 30px, #4a0914 46px, #28050a 62px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.7) 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.7) 55%, transparent 100%);
+    filter: saturate(0.88);
+  }
+  .curtain--left { left: 0; border-right: 1px solid rgba(224, 181, 109, 0.14); }
+  .curtain--right { right: 0; transform: scaleX(-1); border-right: 1px solid rgba(224, 181, 109, 0.14); }
+  .vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 82% 80% at 50% 48%, transparent 42%, rgba(0, 0, 0, 0.55) 100%); }
+  .unlock {
+    position: relative; z-index: 2; width: min(570px, 100%);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .brand { margin: 0 0 22px; color: rgba(255, 235, 208, 0.52); font-family: var(--latin); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; }
+  .eyebrow { margin: 0 0 18px; color: var(--gold); font-size: 13px; font-weight: 600; letter-spacing: 0.17em; }
+  .card {
+    position: relative; width: 100%; overflow: hidden; border-radius: 18px;
+    padding: clamp(26px, 5vw, 44px) clamp(20px, 5vw, 44px) clamp(22px, 4vw, 34px);
+    color: var(--paper-ink); text-align: left;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.55), transparent 34%),
+      linear-gradient(135deg, #fff8ec 0%, #f5e3c6 56%, #ecd3ae 100%);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+    transform: rotate(-0.45deg);
+  }
+  .card.shake { animation: cardShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+  .kicker { margin: 0 0 8px; color: #977257; font-family: var(--latin); font-size: 12px; font-weight: 700; letter-spacing: 0.15em; }
+  h1 { margin: 0 0 12px; color: #2b1711; font-family: var(--serif); font-size: clamp(29px, 5.2vw, 42px); font-weight: 800; line-height: 1.25; letter-spacing: 0.04em; }
+  .desc { margin: 0 0 22px; color: #72533f; font-size: 15px; line-height: 1.8; }
+  label { display: block; margin: 0 0 8px; color: #492d21; font-size: 14px; font-weight: 700; line-height: 1.6; }
+  .field {
+    display: flex; align-items: center; gap: 7px; padding: 6px;
+    border: 1px solid rgba(113, 71, 43, 0.25); border-radius: 16px; background: #fffaf0;
+    box-shadow: inset 0 1px 3px rgba(91, 52, 22, 0.08), 0 2px 0 rgba(255, 255, 255, 0.45);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .field:focus-within { border-color: rgba(155, 31, 48, 0.55); box-shadow: 0 0 0 3px rgba(155, 31, 48, 0.1), inset 0 1px 3px rgba(91, 52, 22, 0.08); }
+  .field.is-error { border-color: rgba(155, 31, 48, 0.65); box-shadow: 0 0 0 3px rgba(155, 31, 48, 0.1); }
+  input[type="password"], input[type="text"] {
+    flex: 1 1 auto; width: 100%; min-width: 0; padding: 12px 10px;
+    border: 0; outline: 0; background: transparent; color: #3b2118;
+    font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em;
+  }
+  input::placeholder { color: rgba(120, 86, 60, 0.5); font-weight: 500; letter-spacing: 0.02em; }
+  button {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 11px 18px; border: 0; border-radius: 999px;
+    color: #2d1a0c; background: linear-gradient(135deg, #ffe8b5 0%, #e8bb73 48%, #c58e47 100%);
+    box-shadow: 0 12px 30px rgba(207, 151, 76, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(117, 72, 26, 0.25);
+    font-family: var(--cute); font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, opacity 0.25s ease;
+  }
+  button:hover { transform: translateY(-2px) rotate(-0.4deg); }
+  button:active { transform: translateY(1px) scale(0.985); }
+  button:disabled { opacity: 0.65; cursor: wait; transform: none; }
+  button:focus-visible, input:focus-visible, .show input:focus-visible { outline: 2px solid var(--gold-strong); outline-offset: 3px; }
+  .feedback { min-height: 1.6em; margin: 10px 0 0; color: #9a2334; font-family: var(--cute); font-size: 14px; font-weight: 700; line-height: 1.55; }
+  .feedback.is-ok { color: #6c4a2e; }
+  .show { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: #80634f; font-size: 13px; font-weight: 600; cursor: pointer; user-select: none; }
+  .show input { width: 16px; height: 16px; margin: 0; accent-color: var(--red); }
+  .note { margin: 18px 0 0; padding-top: 12px; border-top: 1px dashed rgba(126, 83, 49, 0.32); color: #8d6d56; font-size: 12.5px; line-height: 1.6; letter-spacing: 0.03em; }
+  .foot { margin: 20px 0 0; color: rgba(255, 237, 210, 0.4); font-family: var(--latin); font-size: 11px; letter-spacing: 0.14em; }
+  .noscript { position: fixed; inset: auto 16px 16px; z-index: 9; padding: 12px 16px; border-radius: 12px; background: #7b1828; color: #fff5e4; text-align: center; font-size: 14px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes cardShake { 10%, 90% { transform: translateX(-2px) rotate(-0.45deg); } 20%, 80% { transform: translateX(3px) rotate(-0.45deg); } 30%, 50%, 70% { transform: translateX(-5px) rotate(-0.45deg); } 40%, 60% { transform: translateX(5px) rotate(-0.45deg); } }
+  @media (max-width: 520px) {
+    body { padding: 24px 14px; }
+    .curtain { width: 30px; opacity: 0.55; }
+    .brand { font-size: 11px; letter-spacing: 0.12em; }
+    .card { transform: none; padding: 24px 18px 20px; }
+    .card.shake { animation-name: cardShakeMobile; }
+    h1 { font-size: 29px; }
+    .desc { font-size: 14px; margin-bottom: 18px; }
+    label { font-size: 13.5px; }
+    .field { flex-direction: column; align-items: stretch; padding: 7px; }
+    input[type="password"], input[type="text"] { text-align: center; padding: 12px 6px; letter-spacing: 0.08em; }
+    button { width: 100%; min-height: 48px; font-size: 16px; }
+  }
+  @media (max-width: 380px) {
+    .brand { font-size: 10.5px; }
+    h1 { font-size: 27px; }
+    .note { font-size: 12px; }
+  }
+  @keyframes cardShakeMobile { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(3px); } 30%, 50%, 70% { transform: translateX(-5px); } 40%, 60% { transform: translateX(5px); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="curtain curtain--left" aria-hidden="true"></div>
+  <div class="curtain curtain--right" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <main class="unlock">
+    <p class="brand">TAOTAO PICTURES &middot; PRIVATE SCREENING</p>
+    <p class="eyebrow">今日放映 &middot; 仅此一场</p>
+    <section class="card" id="card" aria-labelledby="unlockTitle">
+      <p class="kicker">PRIVATE ACCESS</p>
+      <h1 id="unlockTitle">桃桃专属放映厅</h1>
+      <p class="desc">这是一场只属于受邀嘉宾的私人放映。<br>输入访问密码，才能推门入场。</p>
+      <form id="unlockForm" novalidate>
+        <label for="passInput">访问密码</label>
+        <div class="field" id="field">
+          <input id="passInput" name="access-code" type="password" placeholder="请输入访问密码" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="80" required aria-describedby="feedback">
+          <button id="unlockBtn" type="submit">解锁放映厅</button>
+        </div>
+        <label class="show" for="showPass"><input id="showPass" type="checkbox"> 显示密码</label>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="note">页面内容已加密保护 &middot; 仅限受邀嘉宾</p>
+    </section>
+    <p class="foot">TAOTAO PICTURES &middot; MMXXVII</p>
+  </main>
+  <noscript><div class="noscript">这里需要开启 JavaScript 才能解锁放映厅。</div></noscript>
+<script>
+(() => {
+  'use strict';
+  const PAYLOAD = "./content-5be8eb17f2d3.bin";
+  const ITERATIONS = 310000;
+  const form = document.getElementById('unlockForm');
+  const input = document.getElementById('passInput');
+  const showPass = document.getElementById('showPass');
+  const button = document.getElementById('unlockBtn');
+  const feedback = document.getElementById('feedback');
+  const field = document.getElementById('field');
+  const card = document.getElementById('card');
+  let busy = false;
+
+  function normalize(value) {
+    return String(value || '')
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/\s+/g, '')
+      .replace(/[\u3000.,!?;:'"，。！？；：、（）()\[\]【】「」『』《》〈〉…—\-_~～]/g, '');
+  }
+
+  function setFeedback(text, ok) {
+    feedback.textContent = text;
+    feedback.classList.toggle('is-ok', Boolean(ok));
+  }
+
+  function shake() {
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    window.setTimeout(() => card.classList.remove('shake'), 460);
+  }
+
+  showPass.addEventListener('change', () => {
+    input.type = showPass.checked ? 'text' : 'password';
+    input.focus();
+  });
+
+  input.addEventListener('input', () => {
+    field.classList.remove('is-error');
+    if (feedback.textContent) setFeedback('', false);
+  });
+
+  async function unlock() {
+    if (busy) return;
+    const pass = normalize(input.value);
+    if (!pass) {
+      field.classList.add('is-error');
+      setFeedback('请先输入访问密码。', false);
+      input.focus();
+      return;
+    }
+
+    if (!(window.crypto && window.crypto.subtle)) {
+      setFeedback('当前浏览器不支持解密，请用最新版 Edge、Chrome 或 Safari 打开。', false);
+      return;
+    }
+
+    busy = true;
+    button.disabled = true;
+    field.classList.remove('is-error');
+    button.textContent = '解密中…';
+    setFeedback('正在解密放映厅…', true);
+
+    try {
+      const response = await fetch(PAYLOAD, { cache: 'no-store' });
+      if (!response.ok) throw new Error('HTTP_' + response.status);
+      const buffer = await response.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+      if (bytes.length < 33) throw new Error('BAD_PAYLOAD');
+
+      const magic = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+      if (magic !== 'TTF1') throw new Error('BAD_PAYLOAD');
+
+      const salt = bytes.slice(4, 20);
+      const iv = bytes.slice(20, 32);
+      const ciphertext = bytes.slice(32);
+      const encoder = new TextEncoder();
+      const material = await crypto.subtle.importKey('raw', encoder.encode(pass), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256' },
+        material,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
+      const html = new TextDecoder().decode(plaintext);
+
+      document.open();
+      document.write(html);
+      document.close();
+    } catch (error) {
+      busy = false;
+      button.disabled = false;
+      button.textContent = '解锁放映厅';
+      field.classList.add('is-error');
+      if (error && (error.name === 'OperationError' || error.name === 'DataError')) {
+        setFeedback('访问密码不对，再试一次～', false);
+      } else if (error && String(error.message || '').startsWith('HTTP_')) {
+        setFeedback('页面资源加载失败，请刷新后重试。', false);
+      } else {
+        setFeedback('无法解密：页面资源加载失败，或当前浏览器不支持。请刷新重试。', false);
+      }
+      shake();
+      input.select();
+      input.focus();
+    }
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    unlock();
+  });
+})();
+</script>
+</body>
+</html>
