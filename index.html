@@ -177,7 +177,7 @@
       const controller = new AbortController();
       const timeout = window.setTimeout(
         () => controller.abort(),
-        i === urls.length - 1 ? 120000 : 30000
+        i === urls.length - 1 ? 180000 : 30000
       );
       try {
         const response = await fetch(urls[i], { cache: 'no-store', signal: controller.signal });
